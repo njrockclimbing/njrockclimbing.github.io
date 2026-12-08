@@ -1,0 +1,23 @@
+---
+title: New Jersey Bouldering Areas
+layout: layouts/areas.njk
+---
+<div class="writing-container">
+<h1>{{ title }}</h1>
+
+{% set areaCount = collections.areas | length %}
+
+<p>
+  {{ areaCount }} {{ "area" if areaCount == 1 else "areas" }}
+</p>
+
+{% for area in collections.areas %}
+  <article class="entry">
+    <h2>
+      <a class="text-gray-500 underline" href="{{ area.url }}">{{ area.data.title }}</a>
+    </h2>
+  </article>
+{% else %}
+  <p>No areas have been added yet.</p>
+{% endfor %}
+</div>

@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>{{ title }}</title>
+</head>
+
+<body>
+
+  <script src="/js/boulder-carousel.js" defer></script>
+
+  <div class="home-nav-bar">
+    {% include "partials/navbar.njk" %}
+  </div>
+
+  <div class="writing-container">
+    <main>
+
+      {% include "partials/breadcrumbs.njk" %}
+
+      <h1>{{ title }}</h1>
+
+      {% set subareaBoulders = collections.boulders | filterBySubarea(subarea_id) %}
+      {% set boulderCount = subareaBoulders | length %}
+
+      {% set subareaClimbs = collections.climbs | filterBySubarea(subarea_id) %}
+      {% set climbCount = subareaClimbs | length %}
+
+      <p>
+        {{ boulderCount }}
+        {{ "boulder" if boulderCount == 1 else "boulders" }}
+        ·
+        {{ climbCount }}
+        {{ "climb" if climbCount == 1 else "climbs" }}
+      </p>
+
+      <hr>
+
+      {{ content | safe }}
+
+      <hr>
+
+      {% include "partials/image-carousel.njk" %}
+
+      <hr>
+
+      <h2>Boulders</h2>
+
+      {% for boulder in subareaBoulders %}
+        {% set boulderClimbs = collections.climbs | filterByBoulder(boulder.data.boulder_id) %}
+
+        <div class="entry">
+          <a class="text-gray-500 underline" href="{{ boulder.url }}">
+            {{ boulder.data.title }}
+          </a>
+
+          <span class="muted">
+            ({{ boulderClimbs | length }}
+            {{ "climb" if boulderClimbs | length == 1 else "climbs" }})
+          </span>
+        </div>
+      {% else %}
+        <p>No boulders have been documented in this sub-area yet.</p>
+      {% endfor %}
+
+        <footer>
+          lichenrocks © <a class="text-gray-500 underline" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"> CC BY-NC-SA 4.0</a> 2025-2026
+        </footer>
+
+
+    </main>
+  </div>
+
+</body>
+</html>

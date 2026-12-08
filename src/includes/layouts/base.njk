@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+      <link rel="stylesheet" href="/css/styles.css">
+  </head>
+
+  <body>
+      <script src="/js/boulder-carousel.js" defer></script>
+
+
+    <div class="home-nav-bar">
+    {% include "partials/navbar.njk" %}
+    </div>
+    <div class="writing-container">
+      <div class="center-text">
+        <main>{{ content | safe}}</main>
+      </div>
+    </div>
+
+  </body>
+</html>

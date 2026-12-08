@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>{{ title }}</title>
+</head>
+
+<body>
+
+<script src="/js/boulder-carousel.js" defer></script>
+
+  <div class="home-nav-bar">
+    {% include "partials/navbar.njk" %}
+  </div>
+
+  <div class="writing-container">
+    <main>
+      {% include "partials/breadcrumbs.njk" %}
+
+      <h1>{{ title }}</h1>
+
+      {% set boulderClimbs = collections.climbs | filterByBoulder(boulder_id) %}
+      {% set climbCount = boulderClimbs | length %}
+
+      <p><i>
+        {{ climbCount }}
+        {{ "climb" if climbCount == 1 else "climbs" }}
+      </i></p>
+
+      <hr>
+
+      {% for climb in boulderClimbs %}
+        <div class="entry">
+          <a class="text-gray-500 underline" href="{{ climb.url }}">
+            {{ climb.data.title }}
+          </a>
+
+          <span class="muted">
+            {{ climb.data.grade }}
+          </span>
+        </div>
+      {% else %}
+        <p>No climbs have been documented for this boulder yet.</p>
+      {% endfor %}
+
+
+      <hr>
+
+      {{ content | safe }}
+
+      <hr>
+
+      {% include "partials/image-carousel.njk" %}
+
+      <hr>
+
+      {% if coordinates and coordinate_visibility == "public" %}
+          <h3>Coordinates</h3>
+
+          <p>
+            {{ coordinates.latitude }},
+            {{ coordinates.longitude }}
+          </p>
+
+          <p><a class="text-gray-500 underline" href="https://www.google.com/maps?q={{ coordinates.latitude }},{{ coordinates.longitude }}"
+             target="_blank"
+             rel="noopener noreferrer">
+            View on Google Maps
+          </a></p>
+
+      {% endif %}
+
+      </div>
+
+  <footer>
+    lichenrocks © <a class="text-gray-500 underline" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"> CC BY-NC-SA 4.0</a> 2025-2026
+  </footer>
+
+
+    </main>
+  </div>
+
+</body>
+</html>

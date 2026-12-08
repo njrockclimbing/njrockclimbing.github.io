@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>{{ title }}</title>
+</head>
+
+<body>
+
+<script src="/js/boulder-carousel.js" defer></script>
+
+  <div class="home-nav-bar">
+    {% include "partials/navbar.njk" %}
+  </div>
+
+  <div class="writing-container">
+    <main>
+      <h1>{{ title }}</h1>
+
+      {% set areaSubareas = collections.subareas | filterByArea(area_id) %}
+      {% set areaBoulders = collections.boulders | filterByAreaBoulders(area_id) %}
+      {% set areaClimbs = collections.climbs | filterByArea(area_id) %}
+
+      {% set boulderCount = areaBoulders | length %}
+      {% set climbCount = areaClimbs | length %}
+
+      <p>
+        {{ boulderCount }}
+        {{ "boulder" if boulderCount == 1 else "boulders" }}
+        ·
+        {{ climbCount }}
+        {{ "climb" if climbCount == 1 else "climbs" }}
+      </p>
+
+      <hr>
+
+      {{ content | safe }}
+
+      {% include "partials/image-carousel.njk" %}
+
+      {% for subarea in areaSubareas %}
+
+      {% set subareaBoulders = areaBoulders | filterBySubarea(subarea.data.subarea_id) %}
+
+      <hr>
+
+      <section class="subarea">
+
+        <h3>
+          <a class="text-gray-500 underline" href="{{ subarea.url }}">{{ subarea.data.title }}</a>
+        </h3>
+
+        {% for boulder in subareaBoulders %}
+
+        {% set boulderClimbs = collections.climbs | filterByBoulder(boulder.data.boulder_id) %}
+
+        <div class="entry">
+          <a class="text-gray-500 underline" href="{{ boulder.url }}">{{ boulder.data.title }}</a>
+
+          <span class="muted">
+            {{ boulderClimbs | length }}
+            {{ "climb" if boulderClimbs | length == 1 else "climbs" }}
+          </span>
+        </div>
+
+        {% else %}
+        <p>No boulders documented in this sub-area yet.</p>
+        {% endfor %}
+
+      </section>
+
+      {% else %}
+      <p>No sub-areas have been documented yet.</p>
+      {% endfor %}
+
+      <hr>
+
+      <h4>Standalone boulders</h4>
+
+      {% set directBoulders = areaBoulders | filterDirectBoulders %}
+
+      {% for boulder in directBoulders %}
+
+      {% set boulderClimbs = collections.climbs | filterByBoulder(boulder.data.boulder_id) %}
+
+      <div class="entry">
+        <a class="text-gray-500 underline" href="{{ boulder.url }}">{{ boulder.data.title }}</a>
+
+        <span class="muted">
+          {{ boulderClimbs | length }}
+          {{ "climb" if boulderClimbs | length == 1 else "climbs" }}
+        </span>
+      </div>
+
+      {% else %}
+      <p>No boulders directly assigned to this area.</p>
+      {% endfor %}
+
+      <footer>
+lichenrocks © <a class="text-gray-500 underline" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"> CC BY-NC-SA 4.0</a> 2025-2026
+</footer>
+
+    </main>
+  </div>
+
+</body>
+</html>

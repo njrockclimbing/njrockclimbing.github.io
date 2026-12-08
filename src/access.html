@@ -1,0 +1,51 @@
+---
+title: Access
+layout: layouts/base.njk
+
+image_groups:
+  pinePaddies:
+    - src: /images/access/pinepaddies-1.avif
+      alt: "Title page and map of Pine Paddies guidebook"
+    - src: /images/access/pinepaddies-2.avif
+      alt: "First two inside pages of Pine Paddies guidebook: edition and Pizza Face slab"
+
+  cliftonCliffs:
+    - src: /images/access/clifton-cliffs-1.avif
+      alt: "Jack Falat's picture of the Clifton cliffs from 1975"
+    - src: /images/access/clifton-cliffs-2.avif
+      alt: "Picture of Clifton cliffs I found on Facebook"
+---
+<div class="paragraph">
+<p>The Latin <i>ad</i> means "to" and <i>cedere</i>, "to move" or "go." So, what is climbing places <i>to go</i> were restricted?</p>
+
+<p>Much of Access, <i>the availability of something to be climbed</i>, is founded upon knowing what could be lost.
+
+<p>So, what has been lost in New Jersey?</p>
+
+<h3>The Pine Paddies, Ringwood</h3>
+
+</div>
+
+{% set images = image_groups.pinePaddies %}
+{% include "partials/image-carousel.njk" %}
+
+<p>Source: <a class="text-gray-500 underline" href="https://www.mountainproject.com/forum/topic/115677930/pine-paddies-nj">Suburban Roadside on Mountain Project</a></p>
+
+<div class="paragraph">
+<p>Back in 2000, Sloane and Nick wrote in <i>Rock Climbing: New Jersey</i> how</p>
+
+<blockquote>"the Pine Paddies area is on private property and is in immediate danger of being turned into a quarry. The scenic trails in the area have been closed to both hikers and climbers. Since The Pine Paddies is one of the steepest and most scenic climbing areas in New Jersey, this is bad news indeed." (120)</blockquote>
+
+<p>On <a class="text-gray-500 underline" href="https://www.mountainproject.com/forum/topic/115677930/pine-paddies-nj">Mountain Project, <a class="text-gray-500 underline" href="https://www.facebook.com/neguiding2">Northeast Mountain Guiding, initiated by Joey Vulpis, wrote:</p>
+
+<blockquote>
+That area was quarried and destroyed years ago (2004 or so, maybe later) and sold to a contracting company to build on. I'm willing to bet that there's houses on it now. It's always been on private land. There are still some cliffs in that section but you need to bushwhack to find them. It would be Northwest from the ecology center. The surrounding land is Norvin Green State Forest which is managed by Ringwood State Park. We had a special use permit there for hiking in 2015 and pasted several small cliffbands while hiking.
+</blockquote>
+
+<h3>Cliff's of Clifton, Passaic County</h3>
+</div>
+
+<div class="clifton-cliffs-carousel">
+  {% set images = image_groups.cliftonCliffs %}
+  {% include "partials/image-carousel.njk" %}
+</div>

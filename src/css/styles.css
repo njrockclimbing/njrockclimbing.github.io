@@ -1,0 +1,152 @@
+body {
+  height: 100%;
+  background-color: #F7F3EF;
+}
+
+.writing-container {
+  position: relative;
+  width: 100%;
+  margin: 2em auto;
+  max-width: 50em;
+}
+
+.home-nav-bar {
+  text-align: center;
+}
+
+.blur-text {
+  font-family: Times New Roman;
+  filter: blur(0.95px) url(#filter)
+}
+
+.text-center {
+  text-align: center;
+}
+
+.paragraph-indent {
+  text-indent: 3em each-line;
+}
+
+.paragraph {
+  text-wrap: pretty;
+  margin: 2em auto;
+  max-width: 35em;
+}
+
+.text-gray-500 {
+  color: rgba(107, 114, 128, 1);
+}
+
+footer {
+  font-family: Gerud, 'Times New Roman', serif;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  text-align: center;
+  width: 100%;
+  color: #fff;
+  background-color: #152035;
+}
+
+.no-bullets {
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.post-date {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.homepage-image {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  margin: auto;
+  margin-bottom: 3em;
+  display: block;
+}
+
+.funk-fuzz-text-image {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: auto;
+  margin-bottom: 3em;
+  display: block;
+}
+
+.contact-image   {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: auto;
+  margin-bottom: 3em;
+  display: block;
+}
+
+
+.boulder-carousel {
+  position: relative;
+  width: 100%;
+  margin: 1.5rem 0;
+  overflow: hidden;
+}
+
+.carousel-images {
+  position: relative;
+  width: 100%;
+}
+
+.carousel-image {
+  display: none;
+  width: 100%;
+  max-height: 500px;
+  object-fit: cover;
+}
+
+.carousel-image.active {
+  display: block;
+}
+
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-size: 1rem;
+  padding: 0.6rem 0.rem;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.carousel-button:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.carousel-button.prev {
+  left: 10px;
+}
+
+.carousel-button.next {
+  right: 10px;
+}
+
+.carousel-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 4px 3px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 0.85rem;
+  border-radius: 3px;
+}
+
+.clifton-cliffs-carousel .carousel-image {
+  height: 500px;
+  object-fit: contain;
+}

@@ -1,0 +1,5 @@
+{
+  "layout": "areas.njk",
+  "tags": ["area"],
+  "permalink": "/areas/{{ page.fileSlug }}/index.html"
+}

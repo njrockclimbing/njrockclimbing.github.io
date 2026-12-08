@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>{{ title }}</title>
+</head>
+
+<body>
+
+<script src="/js/boulder-carousel.js" defer></script>
+
+  <div class="home-nav-bar">
+    {% include "partials/navbar.njk" %}
+  </div>
+
+  <main>
+  <div class="writing-container">
+    {% include "partials/breadcrumbs.njk" %}
+
+    <h1>{{ title }}</h1>
+
+    {% include "partials/image-carousel.njk" %}
+
+    <p>
+      {% if grade %}
+      <strong>{{ grade }}</strong>
+      {% endif %}
+
+      {% if status %}
+      · {{ status }}
+      {% endif %}
+    </p>
+
+    {% if fa or fa_year %}
+    <p class="first-ascent">
+      First ascent:
+      {% if fa %}{{ fa }}{% endif %}
+      {% if fa_year %}({{ fa_year }}){% endif %}
+    </p>
+    {% endif %}
+
+    {{ content | safe }}
+ </div>
+
+  <footer>
+lichenrocks © <a class="text-gray-500 underline" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"> CC BY-NC-SA 4.0</a> 2025-2026
+</footer>
+
+  </main>
+
+
+</body>
+</html>

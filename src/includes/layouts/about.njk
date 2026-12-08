@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+      <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body class="about-wrapper">
+
+    <div class="home-nav-bar">
+    {% include "partials/navbar.njk" %}
+    </div>
+
+    <main>{{ content | safe}}</main>
+
+  </body>
+</html>

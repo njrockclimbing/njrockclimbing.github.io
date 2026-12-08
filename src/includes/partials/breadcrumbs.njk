@@ -1,0 +1,32 @@
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a class="text-gray-500 underline" href="/areas/">Areas</a>
+
+  {% if area_id %}
+    {% set parentArea = collections.areas | findById("area_id", area_id) %}
+    {% if parentArea %}
+      <span class="breadcrumb-separator">/</span>
+      <a class="text-gray-500 underline" href="{{ parentArea.url }}">{{ parentArea.data.title }}</a>
+    {% endif %}
+  {% endif %}
+
+  {% if page_type == "boulder" or page_type == "climb" %}
+    {% if subarea_id %}
+      {% set parentSubarea = collections.subareas | findById("subarea_id", subarea_id) %}
+      {% if parentSubarea %}
+        <span class="breadcrumb-separator">/</span>
+        <a class="text-gray-500 underline" href="{{ parentSubarea.url }}">{{ parentSubarea.data.title }}</a>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+
+  {% if page_type == "climb" and boulder_id %}
+    {% set parentBoulder = collections.boulders | findById("boulder_id", boulder_id) %}
+    {% if parentBoulder %}
+      <span class="breadcrumb-separator">/</span>
+      <a class="text-gray-500 underline" href="{{ parentBoulder.url }}">{{ parentBoulder.data.title }}</a>
+    {% endif %}
+  {% endif %}
+
+  <span class="breadcrumb-separator">/</span>
+  <span aria-current="page">{{ title }}</span>
+</nav>
