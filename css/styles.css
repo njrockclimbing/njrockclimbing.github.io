@@ -86,6 +86,14 @@ footer {
   display: block;
 }
 
+.guardian-face-projects-image {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: auto;
+  margin-bottom: 3em;
+  display: block;
+}
 
 .boulder-carousel {
   position: relative;
