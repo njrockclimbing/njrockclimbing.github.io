@@ -36,19 +36,12 @@
         {{ "climb" if climbCount == 1 else "climbs" }}
       </p>
 
-      <hr>
 
-      {{ content | safe }}
-
-      <hr>
-
-      {% include "partials/image-carousel.njk" %}
+            {{ content | safe }}
 
       <hr>
 
-      <h2>Boulders</h2>
-
-      {% for boulder in subareaBoulders %}
+            {% for boulder in subareaBoulders %}
         {% set boulderClimbs = collections.climbs | filterByBoulder(boulder.data.boulder_id) %}
 
         <div class="entry">
@@ -64,6 +57,8 @@
       {% else %}
         <p>No boulders have been documented in this sub-area yet.</p>
       {% endfor %}
+
+      {% include "partials/image-carousel.njk" %}
 
         <footer>
           lichenrocks © <a class="text-gray-500 underline" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"> CC BY-NC-SA 4.0</a> 2025-2026
