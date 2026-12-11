@@ -65,6 +65,7 @@
                 {{ boulderClimbs | length }}
                 {{ "climb" if boulderClimbs | length == 1 else "climbs" }}
               </span>
+
             </div>
 
           {% else %}
@@ -73,15 +74,15 @@
 
         </section>
 
-      {% else %}
-        <p>No sub-areas have been documented yet.</p>
-      {% endfor %}
+        <hr>
 
-      <hr>
+      {% else %}
+        <p>Only detached area/boulder available.</p>
+      {% endfor %}
 
       {# STANDALONE BOULDERS #}
 
-      <h4>Standalone boulders</h4>
+      <h4>Standalone area</h4>
 
       {% set directBoulders = areaBoulders | filterDirectBoulders %}
 
