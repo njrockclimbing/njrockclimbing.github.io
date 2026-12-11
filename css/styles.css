@@ -77,6 +77,25 @@ footer {
   display: block;
 }
 
+.highlawn-approach-1 {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: auto;
+  margin-bottom: 3em;
+  display: block;
+}
+
+.highlawn-approach-2 {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: auto;
+  margin-bottom: 3em;
+  display: block;
+}
+
+
 .contact-image   {
   width: 100%;
   max-width: 500px;
