@@ -59,6 +59,22 @@ footer {
   margin-bottom: 12px;
 }
 
+.image-caption {
+  text-align: center;
+  color: rgba(107, 114, 128, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+figure {
+  width: 100%;
+  text-align: center;
+  font-style: italic;
+  font-size: smaller;
+  text-indent: 0;
+}
+
 .homepage-image {
   width: 100%;
   max-width: 250px;
@@ -95,7 +111,6 @@ footer {
   display: block;
 }
 
-
 .contact-image   {
   width: 100%;
   max-width: 500px;
@@ -112,6 +127,16 @@ footer {
   margin: auto;
   margin-bottom: 3em;
   display: block;
+}
+
+.pinepaddies-3 {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: auto;
+  margin-bottom: 0.5em;
+  display: block;
+  border-style: inset;
 }
 
 .boulder-carousel {
